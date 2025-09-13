@@ -19,6 +19,7 @@ return new class extends Migration
             $table->time('arrival_time');
             $table->string('origin');
             $table->string('destination');
+            $table->decimal('price', 10, 2);
             $table->timestamps();
         });
     }

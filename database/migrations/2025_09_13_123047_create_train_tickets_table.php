@@ -14,9 +14,11 @@ return new class extends Migration
         Schema::create('train_tickets', function (Blueprint $table) {
             $table->id();
             $table->foreignId('order_id')->constrained('orders')->onDelete('cascade');
+            $table->foreignId('customer_id')->constrained('customers')->onDelete('cascade');
             $table->foreignId('carriage_id')->constrained('carriages')->onDelete('cascade');
             $table->string('seat_number');
-            $table->decimal('price', 10, 2);
+            $table->integer('code_oder')->unique();
+            $table->enum('status', ['booked', 'canceled', 'used'])->default('booked');
             $table->timestamps();
         });
     }
