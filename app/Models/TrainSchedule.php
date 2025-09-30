@@ -13,7 +13,6 @@ class TrainSchedule extends Model
         'arrival_time',
         'origin',
         'destination',
-        'price'
     ];
 
     public function train()
@@ -24,5 +23,16 @@ class TrainSchedule extends Model
     public function orders()
     {
         return $this->hasMany(Order::class);
+    }
+
+    public function schedulePrices()
+    {
+        return $this->hasMany(SchedulePrice::class, 'train_schedule_id');
+    }
+
+    public function carriages()
+    {
+        return $this->belongsToMany(Carriage::class, 'schedule_prices')
+            ->withPivot('price');
     }
 }

@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Customer extends Model
 {
-    protected $fillable = ['name', 'nik', 'user_id'];
+    protected $fillable = ['nik', 'name', 'user_id'];
 
     public function tickets()
     {

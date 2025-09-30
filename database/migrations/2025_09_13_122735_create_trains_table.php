@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('trains', function (Blueprint $table) {
             $table->id();
             $table->string('name');
+            $table->unsignedInteger('max_carriages')->default(0);
             $table->timestamps();
         });
     }

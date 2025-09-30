@@ -14,12 +14,11 @@ return new class extends Migration
         Schema::create('train_schedules', function (Blueprint $table) {
             $table->id();
             $table->foreignId('train_id')->constrained('trains')->onDelete('cascade');
-            $table->date('departure_date');
-            $table->time('departure_time');
-            $table->time('arrival_time');
+            $table->datetime('departure_time');
+            $table->datetime('arrival_time');
             $table->string('origin');
             $table->string('destination');
-            $table->decimal('price', 10, 2);
+
             $table->timestamps();
         });
     }

@@ -17,6 +17,7 @@ return new class extends Migration
             $table->integer('carriage_number');
             $table->string('type');
             $table->integer('seat_count');
+            $table->integer('used_seats')->default(0);
             $table->timestamps();
         });
     }

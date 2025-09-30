@@ -13,10 +13,14 @@ class Carriage extends Model
         return $this->belongsTo(Train::class);
     }
 
-    public function tickets()
+    public function schedules()
     {
-        return $this->hasMany(TrainTicket::class);
+        return $this->belongsToMany(TrainSchedule::class, 'schedule_prices')
+            ->withPivot('price');
     }
 
-    
+    public function schedulePrices()
+    {
+        return $this->hasMany(SchedulePrice::class, 'carriage_id');
+    }
 }

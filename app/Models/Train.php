@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Train extends Model
 {
-    protected $fillable = ['name'];
+    protected $fillable = ['name', 'max_carriages'];
 
     public function schedules()
     {

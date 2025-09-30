@@ -6,7 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class TrainTicket extends Model
 {
-    protected $fillable = ['order_id', 'customer_id', 'carriage_id', 'seat_number', 'code_oder', 'status'];
+    protected $fillable = ['order_id', 'customer_id', 'carriage_id', 'code_order', 'status', 'seat_number'];
+
 
     public function order()
     {
